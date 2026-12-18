@@ -1,0 +1,24 @@
+/* Fermer mahsulotlari: dala daftari: somon rang fon, tuproq jigarrangi va barg yashili, Bitter va Cabin shriftlari; bosh sahifada joriy oy belgilangan 12 oylik mavsum jadvali. */
+.groups{display:flex;flex-wrap:wrap;gap:28px 20px;align-items:flex-start}.groups .group{flex:1 1 240px}.groups .group:has(.item+.item){flex-basis:500px}.groups .group+.group{margin-top:0}.groups .items{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+:root{--bg:#f6efd9;--surface:#fffbef;--ink:#3a2814;--muted:#6f5d45;--line:#e3d5b0;--soil:#5b3a1e;--radius:10px;--btn-radius:8px;--display:"Bitter",Georgia,serif;--body:"Cabin",system-ui,sans-serif}
+h1,h2{font-weight:800}h1{font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.08;overflow-wrap:break-word;hyphens:manual}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,60px);align-items:center;padding-block:clamp(36px,6vw,80px)}
+.hero-copy{display:grid;gap:20px;justify-items:start}
+.season{background:var(--surface);border:2px solid var(--soil);border-radius:14px;padding:20px;--now:1}
+.season h2{font-size:1.4rem;margin-bottom:12px}
+.months,.season li{display:grid;grid-template-columns:110px repeat(12,minmax(0,1fr));align-items:center}
+.months span{font-size:.72rem;text-align:center;color:var(--muted)}
+.season ul{display:grid;gap:6px;position:relative}
+.season ul::before{content:"";position:absolute;top:-22px;bottom:-4px;left:calc(110px + (100% - 110px) / 12 * (var(--now) - 1));width:calc((100% - 110px) / 12);background:#4c8c2b22;border-left:2px solid var(--accent);border-right:2px solid var(--accent);border-radius:4px;pointer-events:none}
+.season li{position:relative;min-height:34px}
+.season li a{grid-column:1;color:var(--ink);font-weight:600;text-decoration:none;font-size:.92rem;padding-right:6px}
+.season li::after{content:"";grid-row:1;grid-column:calc(var(--a) + 1)/calc(var(--b) + 2);height:16px;border-radius:999px;background:#c9b98d}
+.season li.in::after{background:var(--accent)}.season li.in a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.now{margin-top:12px;font-weight:600;color:var(--soil)}
+.items{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}.group-title{font:800 1.35rem var(--display);color:var(--soil)}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:grid;gap:6px;align-content:start;border-bottom:5px solid var(--accent)}
+.item-name{font:700 1.2rem var(--display)}.item-price{font-weight:600;font-size:1.15rem;color:var(--soil)}.item-meta{color:var(--muted)}.item-link{color:var(--accent);font-weight:600;filter:brightness(.8)}
+.visit{background:var(--soil);color:#f6efd9}.visit dt{color:#d8c39c}.visit a:not(.btn){color:#fff}.foot{background:#2c1d0e}
+.form{background:var(--surface);border-radius:14px;padding:clamp(20px,3vw,34px)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.months,.season li{grid-template-columns:84px repeat(12,minmax(0,1fr))}.season ul::before{left:calc(84px + (100% - 84px) / 12 * (var(--now) - 1));width:calc((100% - 84px) / 12)}.months span{font-size:.6rem}.season{padding:14px}}
